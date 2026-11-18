@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://kjwti2rk7kva"]
+
+[ext_resource type="Texture2D" uid="uid://cjminxaxagjb7" path="res://assets/blocks/PSX_Seamless_ShortForestGrass_128px.png" id="1_oioji"]
+
+[resource]
+albedo_texture = ExtResource("1_oioji")
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 2

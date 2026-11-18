@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://xdvjyqtk2qjn"]
+
+[ext_resource type="Texture2D" uid="uid://dbm5ki3kqifm5" path="res://assets/blocks/PSX_Seamless_WildForestClover_128px.png" id="1_kryr4"]
+
+[resource]
+albedo_texture = ExtResource("1_kryr4")
+uv1_scale = Vector3(3, 2, 1)
+texture_filter = 2
