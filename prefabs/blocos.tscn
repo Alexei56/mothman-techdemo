@@ -14,78 +14,78 @@
 
 [node name="blocos" type="Node3D" unique_id=1669944506]
 
-[node name="block_wildForestGrass" type="MeshInstance3D" parent="." unique_id=1236701201]
+[node name="block_ForestGrass" type="MeshInstance3D" parent="." unique_id=1236701201]
 material_override = ExtResource("1_t162v")
 mesh = SubResource("BoxMesh_m138w")
 surface_material_override/0 = ExtResource("1_t162v")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="block_wildForestGrass" unique_id=1830102840]
+[node name="StaticBody3D" type="StaticBody3D" parent="block_ForestGrass" unique_id=1830102840]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="block_wildForestGrass/StaticBody3D" unique_id=1333390991]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="block_ForestGrass/StaticBody3D" unique_id=1333390991]
 shape = SubResource("BoxShape3D_fd66a")
 
-[node name="block_wildForestGrass2" type="MeshInstance3D" parent="." unique_id=2074273969]
+[node name="block_ForestGrass2" type="MeshInstance3D" parent="." unique_id=2074273969]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.673784, 0, 0)
 material_override = ExtResource("2_onglb")
 mesh = SubResource("BoxMesh_m138w")
 surface_material_override/0 = ExtResource("2_onglb")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="block_wildForestGrass2" unique_id=2138215490]
+[node name="StaticBody3D" type="StaticBody3D" parent="block_ForestGrass2" unique_id=2138215490]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="block_wildForestGrass2/StaticBody3D" unique_id=1420523775]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="block_ForestGrass2/StaticBody3D" unique_id=1420523775]
 shape = SubResource("BoxShape3D_fd66a")
 
-[node name="block_wildForestGrass3" type="MeshInstance3D" parent="." unique_id=1790501534]
+[node name="block_ForestGrass3" type="MeshInstance3D" parent="." unique_id=1790501534]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.673784, 0, 1.4451532)
 material_override = ExtResource("3_tlu13")
 mesh = SubResource("BoxMesh_m138w")
 surface_material_override/0 = ExtResource("3_tlu13")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="block_wildForestGrass3" unique_id=409009222]
+[node name="StaticBody3D" type="StaticBody3D" parent="block_ForestGrass3" unique_id=409009222]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="block_wildForestGrass3/StaticBody3D" unique_id=84586891]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="block_ForestGrass3/StaticBody3D" unique_id=84586891]
 shape = SubResource("BoxShape3D_fd66a")
 
-[node name="block_wildForestGrass4" type="MeshInstance3D" parent="." unique_id=602835586]
+[node name="block_ForestGrass4" type="MeshInstance3D" parent="." unique_id=602835586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.037988663, 0, 1.4451532)
 material_override = ExtResource("4_2rer5")
 mesh = SubResource("BoxMesh_m138w")
 surface_material_override/0 = ExtResource("4_2rer5")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="block_wildForestGrass4" unique_id=1969792900]
+[node name="StaticBody3D" type="StaticBody3D" parent="block_ForestGrass4" unique_id=1969792900]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="block_wildForestGrass4/StaticBody3D" unique_id=774344351]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="block_ForestGrass4/StaticBody3D" unique_id=774344351]
 shape = SubResource("BoxShape3D_fd66a")
 
-[node name="block_wildForestGrass5" type="MeshInstance3D" parent="." unique_id=13459816]
+[node name="block_rocks1" type="MeshInstance3D" parent="." unique_id=13459816]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4578198, 0, 1.4451532)
 material_override = ExtResource("5_15abb")
 mesh = SubResource("BoxMesh_m138w")
 surface_material_override/0 = ExtResource("5_15abb")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="block_wildForestGrass5" unique_id=1160531865]
+[node name="StaticBody3D" type="StaticBody3D" parent="block_rocks1" unique_id=1160531865]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="block_wildForestGrass5/StaticBody3D" unique_id=1807535312]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="block_rocks1/StaticBody3D" unique_id=1807535312]
 shape = SubResource("BoxShape3D_fd66a")
 
-[node name="block_wildForestGrass6" type="MeshInstance3D" parent="." unique_id=1813422497]
+[node name="block_dryGrass1" type="MeshInstance3D" parent="." unique_id=1813422497]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.441765, -0.06304455, -0.120961905)
 material_override = ExtResource("6_qxb7i")
 mesh = SubResource("BoxMesh_m138w")
 surface_material_override/0 = ExtResource("6_qxb7i")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="block_wildForestGrass6" unique_id=1352509582]
+[node name="StaticBody3D" type="StaticBody3D" parent="block_dryGrass1" unique_id=1352509582]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="block_wildForestGrass6/StaticBody3D" unique_id=2035417138]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="block_dryGrass1/StaticBody3D" unique_id=2035417138]
 shape = SubResource("BoxShape3D_fd66a")
 
-[node name="block_wildForestGrass7" type="MeshInstance3D" parent="." unique_id=1873910907]
+[node name="block_sand1" type="MeshInstance3D" parent="." unique_id=1873910907]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9600616, -0.06304455, -0.120961905)
 material_override = ExtResource("7_23glu")
 mesh = SubResource("BoxMesh_m138w")
 surface_material_override/0 = ExtResource("7_23glu")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="block_wildForestGrass7" unique_id=1363475002]
+[node name="StaticBody3D" type="StaticBody3D" parent="block_sand1" unique_id=1363475002]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="block_wildForestGrass7/StaticBody3D" unique_id=1110836469]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="block_sand1/StaticBody3D" unique_id=1110836469]
 shape = SubResource("BoxShape3D_fd66a")

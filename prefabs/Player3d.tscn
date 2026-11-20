@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://bf0jit5anrusk" path="res://src/player/assets/run/RunL.png" id="3_m56wo"]
 [ext_resource type="Texture2D" uid="uid://dnngwwak2g3l3" path="res://src/player/assets/run/RunR.png" id="4_jugcq"]
 [ext_resource type="Texture2D" uid="uid://7xlm3m1m0fex" path="res://src/player/assets/walk/WalkL.png" id="4_m56wo"]
+[ext_resource type="AudioStream" uid="uid://on0xr8f45tj7" path="res://assets/sounds/footsteps/run/Footsteps_DirtyGround_Run_06.wav" id="7_dndb8"]
+[ext_resource type="Script" uid="uid://x8hew2cktkl0" path="res://scripts/player/footstepManager.gd" id="7_jugcq"]
 
 [sub_resource type="GDScript" id="GDScript_g4v7s"]
 script/source = "## Player3dController
@@ -15,6 +17,10 @@ script/source = "## Player3dController
 
 extends CharacterBody3D
 
+@onready var tilemap = $\"../../GridMap\"
+@onready var footstep_manager = $FootstepManager
+@onready var playerCamera = $Camera3D
+@onready var relativeCamera = $Camera3D/Marker3D
 
 @export var GLOBAL_SPEED : float
 @export var JUMP_VELOCITY : float
@@ -22,24 +28,56 @@ extends CharacterBody3D
 @export var WALK_SPEED : float
 @export var RUN_SPEED : float
 
+@onready var footstepSound = $footstep_sfx
+@onready var footstepTimer: Timer = $FootstepTimer
+@onready var animations := $AnimatedSprite3D
+
+@export var WALK_INTERVAL : float
+@export var RUN_INTERVAL : float
+
+var ACTUAL_FOOTSTEP_SOUND 
 var ACTUAL_SPEED = WALK_SPEED
 
 var last_dir := \"right\"
 var isStart := true         
 var isRunning : = false
+var isMoving 
 
-@onready var animations := $AnimatedSprite3D
 
 # Função para troca de animações
 func change_animation(anim_name: String):
 	if animations.animation != anim_name:
 		animations.play(anim_name)
+		
 
+# Define qual será o som dos passos baseado no material do GridMap
+func set_footstep_sound():
+	if (isMoving):
+		var nextPos = footstep_manager.get_sound_footstep_type(position, isRunning)
+		if(ACTUAL_FOOTSTEP_SOUND != nextPos):
+			ACTUAL_FOOTSTEP_SOUND = nextPos
+			footstepSound.set_stream(ACTUAL_FOOTSTEP_SOUND)
 	
+
+# Executa os passos 
+func play_footstep():
+	if isMoving and footstepTimer.is_stopped():
+		footstepSound.play()
+		footstepTimer.start(RUN_INTERVAL if isRunning else WALK_INTERVAL)
+
+func debug():
+	#print(footstep_manager.get_sound_footstep_type(position, isRunning))
+	#print(tilemap.get_cell_name(position))
+	#set_footstep_sound()
+	pass
+
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
 	
+	
+	set_footstep_sound()
+	debug()
+
 	
 	if isStart == true:
 		isStart = false
@@ -67,7 +105,6 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, ACTUAL_SPEED)
 		velocity.z = move_toward(velocity.z, 0, ACTUAL_SPEED)
 	
-	
 
 	if Input.is_action_pressed(\"move_left\"):
 		if Input.is_action_pressed(\"run\"):
@@ -77,6 +114,7 @@ func _physics_process(delta: float) -> void:
 			isRunning = false
 			change_animation(\"walk_left\")
 		last_dir = \"left\"
+		isMoving = true
 	elif Input.is_action_pressed(\"move_right\"):
 		if Input.is_action_pressed(\"run\"):
 			isRunning = true
@@ -85,13 +123,17 @@ func _physics_process(delta: float) -> void:
 			isRunning = false
 			change_animation(\"walk_right\")
 		last_dir = \"right\"
+		isMoving = true
 	else:
+		isMoving = false
 		isRunning = false
 		if last_dir == \"left\":
 			change_animation(\"idle_right\")
 		else:
 			change_animation(\"idle_left\")
 	
+	set_footstep_sound()
+	play_footstep()
 	
 	move_and_slide()
 	
@@ -497,6 +539,12 @@ animations = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_nain1"]
 size = Vector3(0.39282227, 0.6992569, 0.09234619)
 
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_dndb8"]
+auto_exposure_enabled = true
+dof_blur_far_enabled = true
+dof_blur_far_distance = 0.7
+dof_blur_far_transition = 99.17
+
 [node name="globalPlayer" type="Node3D" unique_id=430534914]
 
 [node name="player" type="CharacterBody3D" parent="." unique_id=1210933070]
@@ -505,6 +553,11 @@ script = SubResource("GDScript_g4v7s")
 GLOBAL_SPEED = 5.0
 WALK_SPEED = 1.0
 RUN_SPEED = 2.9
+WALK_INTERVAL = 0.7
+RUN_INTERVAL = 0.35
+
+[node name="RayCast3D" type="RayCast3D" parent="player" unique_id=705214800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71559376, 0)
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="player" unique_id=1269066815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6060414, 0)
@@ -521,5 +574,23 @@ shape = SubResource("BoxShape3D_nain1")
 
 [node name="Camera3D" type="Camera3D" parent="player" unique_id=114884580]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024707913, 0.5652758, 1.2570988)
+attributes = SubResource("CameraAttributesPractical_dndb8")
 doppler_tracking = 2
 current = true
+
+[node name="Marker3D" type="Marker3D" parent="player/Camera3D" unique_id=1559529992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1829627, 0.0705443, -1.2570988)
+
+[node name="footstep_sfx" type="AudioStreamPlayer3D" parent="player" unique_id=1292608536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.3375225)
+stream = ExtResource("7_dndb8")
+volume_db = -1.648
+unit_size = 2.79
+pitch_scale = 0.96
+
+[node name="FootstepManager" type="Node" parent="player" unique_id=2077126466]
+script = ExtResource("7_jugcq")
+metadata/_custom_type_script = "uid://x8hew2cktkl0"
+
+[node name="FootstepTimer" type="Timer" parent="player" unique_id=103742274]
+one_shot = true

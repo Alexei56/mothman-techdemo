@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://boo3e1dtls2mf"
-path="res://.godot/imported/brick_wall_one_overhang_small_concrete_bare.jpg-d0e15e949154ce038196b425c1740262.ctex"
+path.s3tc="res://.godot/imported/brick_wall_one_overhang_small_concrete_bare.jpg-d0e15e949154ce038196b425c1740262.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "d67d6a1fd4075b2d597763fbb9624ca0"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/entities/Walls & Fences/brick_fence/brick_wall_one_overhang_small_concrete_bare.jpg"
-dest_files=["res://.godot/imported/brick_wall_one_overhang_small_concrete_bare.jpg-d0e15e949154ce038196b425c1740262.ctex"]
+dest_files=["res://.godot/imported/brick_wall_one_overhang_small_concrete_bare.jpg-d0e15e949154ce038196b425c1740262.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

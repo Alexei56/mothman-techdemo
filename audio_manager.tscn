@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c3313nhxcfqxo"]
+
+[ext_resource type="Script" uid="uid://buifngjx4q3rd" path="res://scripts/sounds/audio_manager.gd" id="1_bq1v2"]
+[ext_resource type="Script" uid="uid://x8hew2cktkl0" path="res://scripts/player/footstepManager.gd" id="1_jisk1"]
+
+[node name="audioManager" type="AudioStreamPlayer3D" unique_id=1266335358]
+script = ExtResource("1_bq1v2")
+
+[node name="FootstepManager" type="Node" parent="." unique_id=355904299]
+script = ExtResource("1_jisk1")
+metadata/_custom_type_script = "uid://x8hew2cktkl0"

@@ -3,11 +3,7 @@
 [ext_resource type="MeshLibrary" uid="uid://blxb28j1wgxbn" path="res://blocks_mesh.tres" id="1_c7htk"]
 [ext_resource type="Script" uid="uid://cagm1pgge3due" path="res://scripts/environment/world_environment.gd" id="1_m138w"]
 [ext_resource type="PackedScene" uid="uid://i7xt6iapytn7" path="res://prefabs/Player3d.tscn" id="1_nain1"]
-[ext_resource type="PackedScene" uid="uid://bk1yln1a43c84" path="res://assets/entities/Rocks/Rock_07.glb" id="5_3euow"]
-[ext_resource type="PackedScene" uid="uid://bfx5ap8we71w4" path="res://assets/entities/Fences/brick_fence/brick_wall.fbx" id="6_5rksg"]
-[ext_resource type="PackedScene" uid="uid://cjll57vwrecwx" path="res://assets/entities/Vegetation/Vegetation/Grass_A/Grass_A.glb" id="6_aprxe"]
-[ext_resource type="PackedScene" uid="uid://dno14pletddbc" path="res://assets/entities/Vegetation/Vegetation/Senacio_A.glb" id="7_iw727"]
-[ext_resource type="PackedScene" uid="uid://cg8use2ca8pdh" path="res://assets/entities/Vegetation/Trees/Mate_A.glb" id="8_kbcbp"]
+[ext_resource type="Script" uid="uid://camojhpduydrl" path="res://worlds/grid_map.gd" id="4_wp1yw"]
 
 [sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_nain1"]
 rayleigh_color = Color(0.25678194, 0.4270916, 0.5440128, 1)
@@ -26,32 +22,28 @@ ambient_light_sky_contribution = 0.46
 tonemap_mode = 2
 tonemap_exposure = 0.33
 tonemap_white = 7.19
-ssr_enabled = true
 ssao_enabled = true
 ssao_radius = 1.82
 ssao_intensity = 3.65
 ssao_detail = 1.02
 ssao_horizon = 0.0
-ssil_enabled = true
 ssil_radius = 5.33
 ssil_intensity = 5.29
-sdfgi_enabled = true
 sdfgi_use_occlusion = true
 sdfgi_bounce_feedback = 0.34
 glow_enabled = true
 glow_normalized = true
 glow_intensity = 0.91
 glow_bloom = 0.45
-fog_enabled = true
 fog_light_color = Color(0.92156863, 0.5294118, 0.37254903, 1)
 fog_sky_affect = 0.465
-volumetric_fog_enabled = true
 volumetric_fog_density = 0.1752
 volumetric_fog_ambient_inject = 1.63
-adjustment_enabled = true
 adjustment_brightness = 1.04
 adjustment_contrast = 1.14
 adjustment_saturation = 1.07
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wvdft"]
 
 [node name="world" type="Node3D" unique_id=272553901]
 
@@ -62,50 +54,26 @@ sun = NodePath("../Sun")
 max_sun_energy = 1.0
 
 [node name="Node3D" parent="." unique_id=430534914 instance=ExtResource("1_nain1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8511164, 1.028006, 0.38686794)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8511164, 1.0337757, 0.38686794)
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=1839510238]
-transform = Transform3D(1, 0, 0, 0, -0.61345404, 0.78973055, 0, -0.78973055, -0.61345404, 0, 1.8906401, 0)
+transform = Transform3D(1, 0, 0, 0, 0.5435255, 0.83939266, 0, -0.83939266, 0.5435255, 0, 1.8906401, 0)
 light_indirect_energy = 0.683
 light_angular_distance = 0.5
 shadow_enabled = true
-shadow_bias = 2.278
-shadow_normal_bias = 4.079
+shadow_bias = 3.047
+shadow_normal_bias = 2.211
+shadow_transmittance_bias = 0.753
 shadow_blur = 0.0
 
 [node name="MoonPivot" type="Node3D" parent="." unique_id=1331678404]
 
 [node name="GridMap" type="GridMap" parent="." unique_id=1671551390]
 mesh_library = ExtResource("1_c7htk")
+physics_material = SubResource("PhysicsMaterial_wvdft")
 cell_size = Vector3(1, 1, 1)
 collision_layer = 2
 data = {
-"cells": PackedInt32Array(65532, 65532, 3, 65533, 65532, 1048579, 65533, 65533, 1048579, 65534, 65533, 1048579, 65534, 65534, 1048579, 65535, 65534, 1048579, 0, 65534, 1048579, 0, 65535, 1048579, 1, 65535, 1048579, 1, 0, 1048581, 2, 0, 1245189, 3, 1, 1048579, 3, 2, 1048579, 65532, 65533, 3, 65532, 65534, 3, 65533, 65534, 1048579, 65533, 1, 1048579, 65533, 2, 1048579, 65534, 65532, 1048579, 65534, 65535, 1048581, 65534, 1, 1048579, 65534, 2, 1048579, 65535, 65532, 1048579, 65535, 65533, 1048579, 65535, 65535, 1048581, 65535, 0, 1048581, 65535, 1, 1048579, 65535, 2, 1048579, 0, 65532, 1048579, 0, 65533, 1048579, 0, 0, 1048581, 0, 1, 1048579, 0, 2, 1048579, 1, 65532, 1048579, 1, 65533, 1048579, 1, 65534, 1048579, 1, 1, 1048579, 1, 2, 1048579, 2, 65532, 1048579, 2, 65533, 1048579, 2, 65534, 1048579, 2, 65535, 1048579, 2, 1, 1048579, 2, 2, 1048579, 3, 65532, 1048579, 3, 65533, 1048579, 3, 65534, 1048579, 3, 65535, 1048579, 3, 0, 1245189, 65532, 0, 5, 65532, 65535, 5, 65533, 65535, 1048581, 65533, 0, 1048581, 65534, 0, 1048581, 65525, 65535, 5, 65525, 0, 5, 65526, 65535, 5, 65526, 0, 5, 65527, 65535, 5, 65527, 0, 5, 65528, 65535, 5, 65528, 0, 5, 65529, 65535, 5, 65529, 0, 5, 65530, 65535, 5, 65530, 0, 5, 65531, 65535, 5, 65531, 0, 5, 65525, 65532, 3, 65525, 65533, 3, 65525, 65534, 3, 65526, 65532, 3, 65526, 65533, 3, 65526, 65534, 3, 65527, 65532, 3, 65527, 65533, 3, 65527, 65534, 3, 65528, 65532, 3, 65528, 65533, 3, 65528, 65534, 3, 65529, 65532, 3, 65529, 65533, 3, 65529, 65534, 3, 65530, 65532, 3, 65530, 65533, 3, 65530, 65534, 3, 65531, 65532, 3, 65531, 65533, 3, 65531, 65534, 3, 65525, 1, 3, 65525, 2, 3, 65526, 1, 3, 65526, 2, 3, 65527, 1, 3, 65527, 2, 3, 65528, 1, 3, 65528, 2, 3, 65529, 1, 3, 65529, 2, 3, 65530, 1, 3, 65530, 2, 3, 65531, 1, 3, 65531, 2, 3, 65532, 1, 3, 65532, 2, 3)
+"cells": PackedInt32Array(65532, 65532, 1441795, 65533, 65532, 3, 65533, 65533, 3, 65534, 65533, 3, 65534, 65534, 1441800, 65535, 65534, 1441800, 0, 65534, 1441800, 0, 65535, 1441800, 1, 65535, 1441800, 1, 0, 1441803, 2, 0, 1441803, 3, 1, 1441800, 3, 2, 1048579, 65532, 65533, 1441795, 65532, 65534, 1441800, 65533, 65534, 1441800, 65533, 1, 1441800, 65533, 2, 1048579, 65534, 65532, 3, 65534, 65535, 1441800, 65534, 1, 1441800, 65534, 2, 1048579, 65535, 65532, 3, 65535, 65533, 3, 65535, 65535, 1441800, 65535, 0, 1441805, 65535, 1, 1441800, 65535, 2, 1048579, 0, 65532, 1048579, 0, 65533, 1048579, 0, 0, 1441803, 0, 1, 1441800, 0, 2, 1048579, 1, 65532, 1048579, 1, 65533, 1048579, 1, 65534, 1441800, 1, 1, 1441800, 1, 2, 1048579, 2, 65532, 1048579, 2, 65533, 1048579, 2, 65534, 1441800, 2, 65535, 1441800, 2, 1, 1441800, 2, 2, 1048579, 3, 65532, 1048579, 3, 65533, 1048579, 3, 65534, 1441800, 3, 65535, 1441800, 3, 0, 1441803, 65532, 0, 1441805, 65532, 65535, 1441800, 65533, 65535, 1441800, 65533, 0, 1441805, 65525, 65535, 5, 65525, 0, 5, 65526, 65535, 5, 65526, 0, 5, 65527, 65535, 5, 65527, 0, 5, 65528, 65535, 5, 65528, 0, 5, 65529, 65535, 5, 65529, 0, 4, 65530, 65535, 5, 65530, 0, 4, 65531, 65535, 1441800, 65531, 0, 1441805, 65525, 65532, 3, 65525, 65533, 3, 65525, 65534, 3, 65526, 65532, 3, 65526, 65533, 3, 65526, 65534, 3, 65527, 65532, 3, 65527, 65533, 3, 65527, 65534, 3, 65528, 65532, 3, 65528, 65533, 3, 65528, 65534, 3, 65529, 65532, 3, 65529, 65533, 3, 65529, 65534, 3, 65530, 65532, 3, 65530, 65533, 3, 65530, 65534, 3, 65531, 65532, 3, 65531, 65533, 3, 65531, 65534, 1441800, 65525, 1, 3, 65525, 2, 3, 65526, 1, 3, 65526, 2, 3, 65527, 1, 3, 65527, 2, 3, 65528, 1, 3, 65528, 2, 3, 65529, 1, 3, 65529, 2, 3, 65530, 1, 3, 65530, 2, 3, 65531, 1, 1441800, 65531, 2, 3, 65532, 1, 1441800, 65532, 2, 3, 65534, 0, 1441805, 4, 65534, 1441800, 4, 65535, 1441800, 4, 0, 1441803, 4, 1, 1441800, 5, 65534, 1441800, 5, 65535, 1441800, 5, 0, 1441792, 5, 1, 1441800, 6, 65534, 1441800, 6, 65535, 1441800, 6, 0, 1441792, 6, 1, 1441800, 7, 65534, 1441800, 7, 65535, 1441800, 7, 0, 1441792, 7, 1, 1441800, 8, 65534, 1441800, 8, 65535, 1441800, 8, 0, 1441792, 8, 1, 1441800, 9, 65534, 1441800, 9, 65535, 1441800, 9, 0, 1441792, 9, 1, 1441800, 10, 65534, 1441800, 10, 65535, 1441800, 10, 0, 1441804, 10, 1, 1441800, 11, 65534, 1441800, 11, 65535, 1441800, 11, 0, 1441804, 11, 1, 1441800, 12, 65534, 1441800, 12, 65535, 1441800, 12, 0, 1441804, 12, 1, 1441800, 13, 65534, 1441800, 13, 65535, 1441800, 13, 0, 1441804, 13, 1, 1441800)
 }
-
-[node name="Rock_07" parent="." unique_id=1078410659 instance=ExtResource("5_3euow")]
-transform = Transform3D(0.1199497, 0, 0.99277997, 0, 1, 0, -0.99277997, 0, 0.1199497, -2.2281406, 1.0805087, -1.2926146)
-
-[node name="Grass_A2" parent="." unique_id=1243718669 instance=ExtResource("6_aprxe")]
-transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 1, 3.957415, 1.0517858, 1.6807797)
-
-[node name="brick_wall" parent="." unique_id=38210431 instance=ExtResource("6_5rksg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5263157, -0.33970928, -3.0028934)
-
-[node name="brick_wall2" parent="." unique_id=651277081 instance=ExtResource("6_5rksg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4969506, -0.33970928, -3.006352)
-
-[node name="brick_wall3" parent="." unique_id=1173036914 instance=ExtResource("6_5rksg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.494915, -0.34177983, -3.0004687)
-
-[node name="brick_wall4" parent="." unique_id=1034153505 instance=ExtResource("6_5rksg")]
-transform = Transform3D(-0.002021832, 0, -0.999998, 0, 1, 0, 0.999998, 0, -0.002021832, -8.481327, -0.34177983, -7.0105495)
-
-[node name="Senacio_A" parent="." unique_id=973854113 instance=ExtResource("7_iw727")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.759062, 0.773082, -2.6437402)
-
-[node name="Mate_A" parent="." unique_id=1604245160 instance=ExtResource("8_kbcbp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.712651, 1.0042174, 17.421034)
-
-[node name="Mate_A2" parent="." unique_id=1172150247 instance=ExtResource("8_kbcbp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.40276, 1.0042174, 19.247646)
+script = ExtResource("4_wp1yw")
