@@ -1,6 +1,6 @@
 extends Node
 
-@onready var gm_footstep = $"../../../GridMap"
+@onready var gm_footstep = $"../../../outsideAmbience/GridMap"
 
 @onready var GRASS_BLOCK_name = "block_wildForestGrass"
 @onready var DRY_GRASS_BLOCK_name = "block_dryGrass1"

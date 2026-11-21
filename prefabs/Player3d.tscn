@@ -19,18 +19,24 @@ extends CharacterBody3D
 
 @onready var tilemap = $\"../../GridMap\"
 @onready var footstep_manager = $FootstepManager
-@onready var playerCamera = $Camera3D
-@onready var relativeCamera = $Camera3D/Marker3D
 
+
+@export_category(\"Velocidade\")
 @export var GLOBAL_SPEED : float
 @export var JUMP_VELOCITY : float
 
 @export var WALK_SPEED : float
 @export var RUN_SPEED : float
 
+@export_category(\"Footstep\")
 @onready var footstepSound = $footstep_sfx
 @onready var footstepTimer: Timer = $FootstepTimer
 @onready var animations := $AnimatedSprite3D
+
+@export var camera_offset: Vector3 = Vector3(0, 4, 0)
+
+@onready var cameraPlayer = $Marker3D/Camera3D
+@onready var cameraTarget = $Marker3D
 
 @export var WALK_INTERVAL : float
 @export var RUN_INTERVAL : float
@@ -44,8 +50,9 @@ var isRunning : = false
 var isMoving 
 
 
-# Função para troca de animações
+## Função para troca de animações
 func change_animation(anim_name: String):
+	
 	if animations.animation != anim_name:
 		animations.play(anim_name)
 		
@@ -73,6 +80,16 @@ func debug():
 
 
 func _physics_process(delta: float) -> void:
+	var cameraLeftLimit = 2
+	var cameraRightLimit = 2
+	
+	#if isMoving:
+	#	if cameraPlayer.global_position.x < cameraLeftLimit and cameraPlayer.global_position.x > cameraRightLimit:
+	#		cameraPlayer.global_position.x = lerp(
+	#	 	cameraPlayer.global_position.x 
+	#		,camera_offset.y, 0.01)
+	#cameraPlayer.global_position.x = lerp(cameraPlayer.global_position.x, global_position.x, 0.04)
+	
 	
 	
 	set_footstep_sound()
@@ -539,12 +556,6 @@ animations = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_nain1"]
 size = Vector3(0.39282227, 0.6992569, 0.09234619)
 
-[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_dndb8"]
-auto_exposure_enabled = true
-dof_blur_far_enabled = true
-dof_blur_far_distance = 0.7
-dof_blur_far_transition = 99.17
-
 [node name="globalPlayer" type="Node3D" unique_id=430534914]
 
 [node name="player" type="CharacterBody3D" parent="." unique_id=1210933070]
@@ -560,26 +571,16 @@ RUN_INTERVAL = 0.35
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.71559376, 0)
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="player" unique_id=1269066815]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6060414, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6060414, -0.03421873)
 shaded = true
 alpha_cut = 1
 texture_filter = 0
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"idle_left"
-frame_progress = 0.019392587
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="player" unique_id=643466824]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009399414, 0.315472, -0.0108904615)
 shape = SubResource("BoxShape3D_nain1")
-
-[node name="Camera3D" type="Camera3D" parent="player" unique_id=114884580]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.024707913, 0.5652758, 1.2570988)
-attributes = SubResource("CameraAttributesPractical_dndb8")
-doppler_tracking = 2
-current = true
-
-[node name="Marker3D" type="Marker3D" parent="player/Camera3D" unique_id=1559529992]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1829627, 0.0705443, -1.2570988)
 
 [node name="footstep_sfx" type="AudioStreamPlayer3D" parent="player" unique_id=1292608536]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.3375225)
@@ -594,3 +595,9 @@ metadata/_custom_type_script = "uid://x8hew2cktkl0"
 
 [node name="FootstepTimer" type="Timer" parent="player" unique_id=103742274]
 one_shot = true
+
+[node name="Marker3D" type="Marker3D" parent="player" unique_id=1238295462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05342996, 0.596364, -0.05744219)
+
+[node name="Camera3D" type="Camera3D" parent="player/Marker3D" unique_id=1860235857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025505424, 0, 1.7483153)

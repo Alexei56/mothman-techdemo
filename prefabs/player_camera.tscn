@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b2bd0pj0x482t"]
+
+[ext_resource type="Script" uid="uid://bc2qrj48vilfb" path="res://scripts/player/player_camera.gd" id="1_y260w"]
+
+[node name="CameraRig_Player" type="Node3D" unique_id=1342618089]
+script = ExtResource("1_y260w")
+
+[node name="Camera3D_Player" type="Camera3D" parent="." unique_id=381219994]
