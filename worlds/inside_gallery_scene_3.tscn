@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://c1mh03opilgdx"]
+
+[ext_resource type="Environment" uid="uid://bhd06kgkwwiip" path="res://worlds/interiorEnvironment.tres" id="1_jlc7x"]
+[ext_resource type="Script" uid="uid://cagm1pgge3due" path="res://scripts/environment/world_environment.gd" id="1_ls2p5"]
+[ext_resource type="Texture2D" uid="uid://86fpbet2p3g0" path="res://worlds/mothmanInsideGallery_portalMetal.png" id="4_g7yg0"]
+[ext_resource type="PackedScene" uid="uid://iin461iyoy3t" path="res://worlds/mothmanInsideGallery.glb" id="10_mh3y2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4s7yd"]
+albedo_texture = ExtResource("4_g7yg0")
+metallic = 0.59
+anisotropy_enabled = true
+anisotropy = 0.66
+ao_enabled = true
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_a3wl7"]
+data = PackedVector3Array(-1, 0, 1.3233, 1, 0, 0.14029999, 1, 0, 1.3233, -1, 0, 1.3233, -1, 0, 0.14029999, 1, 0, 0.14029999, -1, -0.030599998, 0.14029999, 1, -0.030599998, 0.015999999, 1, -0.030599998, 0.14029999, -1, -0.030599998, 0.14029999, -1, -0.030599998, 0.015999999, 1, -0.030599998, 0.015999999, -1, 0, 0.14029999, 1, -0.030599998, 0.14029999, 1, 0, 0.14029999, -1, 0, 0.14029999, -1, -0.030599998, 0.14029999, 1, -0.030599998, 0.14029999, -1, -0.0115, 0.015999999, 1, -0.0115, -1.3233, 1, -0.0115, 0.015999999, -1, -0.0115, 0.015999999, -1, -0.0115, -1.3233, 1, -0.0115, -1.3233, -1, -0.0115, 0.015999999, -1, -0.030599998, 0.14029999, -1, 0, 0.14029999, -1, -0.0115, 0.015999999, -1, -0.030599998, 0.015999999, -1, -0.030599998, 0.14029999, 1, -0.0115, 0.015999999, -1, -0.030599998, 0.015999999, -1, -0.0115, 0.015999999, 1, -0.0115, 0.015999999, 1, -0.030599998, 0.015999999, -1, -0.030599998, 0.015999999, 1, 0, 0.14029999, 1, -0.030599998, 0.015999999, 1, -0.0115, 0.015999999, 1, 0, 0.14029999, 1, -0.030599998, 0.14029999, 1, -0.030599998, 0.015999999)
+
+[node name="insideGallery_scene3" type="Node3D" unique_id=1948421779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.071779, 4.9267664, 6.856575)
+
+[node name="initScene" type="Marker3D" parent="." unique_id=1116681750]
+unique_name_in_owner = true
+transform = Transform3D(-0.03175618, -0.8389694, 0.5432513, -0.6889305, 0.41215575, 0.5962403, -0.7241314, -0.35532802, -0.5910801, 18.00612, 2.456958, -6.6184635)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=755362942]
+transform = Transform3D(0.8153932, 0, -0.5789076, 0, 1, 0, 0.5789076, 0, 0.8153932, 35.04013, 1.9670451, -0.07795191)
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=98864123]
+transform = Transform3D(-0.03175618, -0.83896935, 0.54325116, -0.6889305, 0.41215575, 0.59624016, -0.7241314, -0.35532796, -0.59108025, 11.393738, 12.192906, -1.8484659)
+visible = false
+light_energy = 0.0
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 1.205
+light_angular_distance = 0.5
+shadow_enabled = true
+shadow_bias = 3.047
+shadow_normal_bias = 6.296
+shadow_transmittance_bias = 0.753
+shadow_blur = 0.0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1428825710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.211601, 5.2814236, -7.6438994)
+light_color = Color(1, 1, 0.59607846, 1)
+light_energy = 1.305
+shadow_enabled = true
+shadow_bias = 0.282
+shadow_normal_bias = 0.0
+shadow_transmittance_bias = 3.656
+shadow_blur = 1.141
+omni_range = 14.351
+omni_attenuation = 1.563
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=396791866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.850117, 5.2814236, -7.6438994)
+light_color = Color(1, 1, 0.59607846, 1)
+light_energy = 1.305
+shadow_enabled = true
+shadow_bias = 0.282
+shadow_normal_bias = 0.0
+shadow_transmittance_bias = 3.656
+shadow_blur = 1.141
+omni_range = 14.351
+omni_attenuation = 1.563
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=1292977400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75.401245, 5.2814236, -7.6438994)
+light_color = Color(1, 1, 0.59607846, 1)
+light_energy = 1.305
+shadow_enabled = true
+shadow_bias = 0.282
+shadow_normal_bias = 0.0
+shadow_transmittance_bias = 3.656
+shadow_blur = 1.141
+omni_range = 14.351
+omni_attenuation = 1.563
+
+[node name="interiorEnvironment" type="WorldEnvironment" parent="." unique_id=8317893 node_paths=PackedStringArray("sun")]
+environment = ExtResource("1_jlc7x")
+script = ExtResource("1_ls2p5")
+sun = NodePath("../Sun")
+max_sun_energy = 1.0
+
+[node name="mothmanInsideGallery" parent="." unique_id=2122243054 instance=ExtResource("10_mh3y2")]
+transform = Transform3D(0.83, 0, 0, 0, 0.83, 0, 0, 0, 0.83, 76.75863, 0, -18.71999)
+
+[node name="Cube_011" parent="mothmanInsideGallery" index="11" unique_id=348590251]
+gi_mode = 2
+gi_lightmap_texel_scale = 4.2362
+surface_material_override/1 = SubResource("StandardMaterial3D_4s7yd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="mothmanInsideGallery/Plane_001" parent_id_path=PackedInt32Array(2122243054, 1531531977) index="0" unique_id=88477432]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="mothmanInsideGallery/Plane_001/StaticBody3D" unique_id=1700600834]
+shape = SubResource("ConcavePolygonShape3D_a3wl7")
+
+[node name="Plane_004" parent="mothmanInsideGallery" index="49" unique_id=906958333]
+transform = Transform3D(7.719544, 0, 0, 0, 0, -4.291386, 0, 1, 0, -53.477257, 4.3222556, 8.450503)
+
+[node name="Plane_008" parent="mothmanInsideGallery" index="53" unique_id=1291037002]
+transform = Transform3D(60.51993, 0, 0, 0, 2.4431543, 0, 0, 0, 7.1386666, -35.45137, 6.809522, 10.723457)
+
+[node name="Plane_009" parent="mothmanInsideGallery" index="54" unique_id=1250800908]
+transform = Transform3D(0, 0, 3.7340393, 0, 2.4431543, 0, 13.139705, 0, 0, 0.25608826, 0.0023877765, 1.1883945)
+gi_mode = 2
+gi_lightmap_texel_scale = 2.6885
+
+[node name="Plane_017" parent="mothmanInsideGallery" index="62" unique_id=1891255175]
+transform = Transform3D(-0.00015561702, 0.009998789, 1.1780352e-09, 8.940697e-10, 1.1920931e-09, -0.01, -0.009998789, -0.00015561702, -9.1251245e-10, -6.522423, 5.2100024, 9.538548)
+
+[editable path="mothmanInsideGallery"]

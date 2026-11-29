@@ -1,6 +1,7 @@
 extends Node
 
 @onready var gm_footstep = $"../../../outsideAmbience/GridMap"
+@onready var rayCast = $"../RayCast3D"
 
 @onready var GRASS_BLOCK_name = "block_wildForestGrass"
 @onready var DRY_GRASS_BLOCK_name = "block_dryGrass1"
@@ -23,16 +24,32 @@ const footstep_sounds = {
 		"run":preload("res://assets/sounds/footsteps/run/Footsteps_Sand_Run_19.wav")
 		
 	},
+	
+	"CeramicWhite":{
+		"walk":preload("res://assets/sounds/footsteps/walk/Footsteps_Rock_Walk_06.wav"),
+		"run":preload("res://assets/sounds/footsteps/run/Footsteps_Rock_Run_06.wav"),
+		
+	},
 		
 }
 
-func get_sound_footstep_type(position, isPlayerRunning):
-	var audiostream_preload = null
-	var block_name = gm_footstep.get_cell_name(position)
-	var movement = "run" if isPlayerRunning else "walk"
+func get_sound_footstep_type(position: Vector3, isPlayerRunning: bool):
 	
-	if footstep_sounds.has(block_name):
-		if footstep_sounds[block_name].has(movement):
-				audiostream_preload = footstep_sounds[block_name][movement]
-		
-	return audiostream_preload
+	var movement = "run" if isPlayerRunning else "walk"
+	if is_instance_valid(gm_footstep):
+		var block_name = gm_footstep.get_cell_name(position)
+		if footstep_sounds.has(block_name):
+			return footstep_sounds[block_name][movement]
+	
+
+	
+
+	if rayCast.is_colliding():
+		var collider = rayCast.get_collider()
+
+		if collider is MeshInstance3D:
+			var material = collider.get_active_material(0)
+			if material:
+				return footstep_sounds.get(material.resource_name, {}).get(movement)
+
+	return null

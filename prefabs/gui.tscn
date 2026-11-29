@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cq1cdkcci23u1"]
+
+[ext_resource type="Texture2D" uid="uid://ea1o11kryaum" path="res://assets/entities/notebook/makebead-1535x2126.png" id="1_brjnw"]
+[ext_resource type="Script" uid="uid://2dq6ts8egytb" path="res://prefabs/gui.gd" id="1_n4sgc"]
+[ext_resource type="PackedScene" uid="uid://de0nwifjt274q" path="res://prefabs/notebook.tscn" id="2_lyw8v"]
+
+[node name="GUI" type="Control" unique_id=246385426]
+layout_mode = 3
+anchor_right = 4.8710003
+anchor_bottom = 5.841
+offset_left = -1.0
+offset_top = 5.0
+offset_right = -4456.3926
+offset_bottom = -3134.968
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n4sgc")
+notebook = ExtResource("2_lyw8v")
+
+[node name="Notebook" parent="." unique_id=458709132 instance=ExtResource("2_lyw8v")]
+visible = false
+layout_mode = 1
+offset_left = 200.0
+offset_top = -4.0
+offset_right = -230.0
+offset_bottom = -4.0
+
+[node name="notepadIcon" type="TextureRect" parent="." unique_id=104155027]
+modulate = Color(1, 1, 1, 0.2784314)
+layout_mode = 0
+offset_left = 50.0
+offset_top = 492.0
+offset_right = 155.34903
+offset_bottom = 633.55493
+rotation = 0.17673469
+mouse_filter = 0
+texture = ExtResource("1_brjnw")
+expand_mode = 1

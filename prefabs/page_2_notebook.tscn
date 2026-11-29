@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://be7jlomysykyt"]
+
+[ext_resource type="Texture2D" uid="uid://b2gmrdfp6ho74" path="res://assets/entities/notebook/pages/page2.png" id="1_4y130"]
+
+[node name="page2_notebook" type="Control" unique_id=2006178619]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="flipPageLeft_top" type="TextureButton" parent="." unique_id=342287274]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 561.0
+offset_right = 308.0
+offset_bottom = 591.0
+
+[node name="flipPageLeft_bottom" type="TextureButton" parent="." unique_id=976116153]
+layout_mode = 0
+offset_left = 184.0
+offset_top = 590.0
+offset_right = 389.0
+offset_bottom = 618.0
+
+[node name="page2" type="TextureRect" parent="." unique_id=211829850]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_4y130")
+expand_mode = 1

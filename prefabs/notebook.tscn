@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://de0nwifjt274q"]
+
+[ext_resource type="Script" uid="uid://bpl4ad1xvftp" path="res://prefabs/notebook.gd" id="1_beib8"]
+[ext_resource type="PackedScene" uid="uid://c4ral4vgrhu4t" path="res://prefabs/page1_notebook.tscn" id="2_1m64s"]
+[ext_resource type="AudioStream" uid="uid://bo2nkk80c0m6d" path="res://assets/sounds/gui/notebook/bookOpening.mp3" id="2_a15i1"]
+[ext_resource type="PackedScene" uid="uid://cuf8t3qupg6gn" path="res://prefabs/page0_notebook.tscn" id="2_beib8"]
+[ext_resource type="AudioStream" uid="uid://cjguxreikd55d" path="res://assets/sounds/gui/notebook/bookClosing.mp3" id="3_wcyev"]
+[ext_resource type="AudioStream" uid="uid://bylfc3b5pmbij" path="res://PageFlip/Assets/page_flip.ogg" id="4_3its2"]
+[ext_resource type="PackedScene" uid="uid://be7jlomysykyt" path="res://prefabs/page_2_notebook.tscn" id="4_a15i1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l3e0n"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ts3ju"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j2xmm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_swtgr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lyw8v"]
+
+[node name="Notebook" type="Control" unique_id=458709132]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_beib8")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=968711212]
+
+[node name="notebookOpen_sfx" type="AudioStreamPlayer" parent="." unique_id=1845870560]
+stream = ExtResource("2_a15i1")
+
+[node name="notebookClose_sfx" type="AudioStreamPlayer" parent="." unique_id=1388261020]
+stream = ExtResource("3_wcyev")
+
+[node name="notebookPageFlip_sfx" type="AudioStreamPlayer" parent="." unique_id=178615300]
+stream = ExtResource("4_3its2")
+
+[node name="page0" parent="." unique_id=393574929 instance=ExtResource("2_beib8")]
+visible = false
+layout_mode = 1
+
+[node name="page2" parent="." unique_id=2006178619 instance=ExtResource("4_a15i1")]
+visible = false
+layout_mode = 1
+
+[node name="page1" parent="." unique_id=1649608029 instance=ExtResource("2_1m64s")]
+layout_mode = 1
+
+[node name="closeNotebook" type="Button" parent="." unique_id=1375857479]
+layout_mode = 0
+offset_left = 618.0
+offset_top = 44.0
+offset_right = 661.0
+offset_bottom = 72.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_l3e0n")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ts3ju")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_j2xmm")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_swtgr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_lyw8v")

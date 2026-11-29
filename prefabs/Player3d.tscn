@@ -19,6 +19,9 @@ extends CharacterBody3D
 
 @onready var tilemap = $\"../../GridMap\"
 @onready var footstep_manager = $FootstepManager
+@onready var gui = $GUI
+@onready var rayCast = $RayCast3D
+@onready var globalWorld = $\".\"
 
 
 @export_category(\"Velocidade\")
@@ -122,6 +125,8 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, ACTUAL_SPEED)
 		velocity.z = move_toward(velocity.z, 0, ACTUAL_SPEED)
 	
+	
+	
 
 	if Input.is_action_pressed(\"move_left\"):
 		if Input.is_action_pressed(\"run\"):
@@ -148,7 +153,11 @@ func _physics_process(delta: float) -> void:
 			change_animation(\"idle_right\")
 		else:
 			change_animation(\"idle_left\")
+			
 	
+			
+		
+			
 	set_footstep_sound()
 	play_footstep()
 	

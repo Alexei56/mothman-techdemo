@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cuf8t3qupg6gn"]
+
+[ext_resource type="Script" uid="uid://cx42nld1nexkp" path="res://scripts/GUI/page_0_notebook.gd" id="1_3b7j7"]
+[ext_resource type="Texture2D" uid="uid://c2lfqicg3ogsl" path="res://assets/entities/notebook/pages/page0.png" id="1_me336"]
+
+[node name="Control" type="Control" unique_id=393574929]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3b7j7")
+
+[node name="flipPageRight_top" type="TextureButton" parent="." unique_id=1651512989]
+layout_mode = 0
+offset_left = 438.0
+offset_top = 557.0
+offset_right = 673.0
+offset_bottom = 584.0
+
+[node name="flipPageRight_bottom" type="TextureButton" parent="." unique_id=1423772190]
+layout_mode = 0
+offset_left = 439.0
+offset_top = 591.0
+offset_right = 673.0
+offset_bottom = 619.0
+
+[node name="page0" type="TextureRect" parent="." unique_id=1843771473]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.0011613952
+texture = ExtResource("1_me336")
+expand_mode = 1
