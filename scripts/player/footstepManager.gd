@@ -1,6 +1,6 @@
 extends Node
 
-@onready var gm_footstep = $"../../../outsideAmbience/GridMap"
+#@onready var gm_footstep = get_parent().get_node("GridMap")
 @onready var rayCast = $"../RayCast3D"
 
 @onready var GRASS_BLOCK_name = "block_wildForestGrass"
@@ -36,10 +36,10 @@ const footstep_sounds = {
 func get_sound_footstep_type(position: Vector3, isPlayerRunning: bool):
 	
 	var movement = "run" if isPlayerRunning else "walk"
-	if is_instance_valid(gm_footstep):
-		var block_name = gm_footstep.get_cell_name(position)
-		if footstep_sounds.has(block_name):
-			return footstep_sounds[block_name][movement]
+	#if is_instance_valid(gm_footstep):
+	#	var block_name = gm_footstep.get_cell_name(position)
+	#	if footstep_sounds.has(block_name):
+	#		return footstep_sounds[block_name][movement]
 	
 
 	

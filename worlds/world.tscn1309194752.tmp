@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bb0gvqq7m4gn5"]
+
+[ext_resource type="Script" uid="uid://epok3doicqxd" path="res://scripts/environment/world.gd" id="1_5kkvh"]
+[ext_resource type="Script" uid="uid://cagm1pgge3due" path="res://scripts/environment/world_environment.gd" id="1_m138w"]
+[ext_resource type="Script" uid="uid://g1gok2rxa8oi" path="res://scripts/levels/level_manager.gd" id="2_5rksg"]
+[ext_resource type="PackedScene" uid="uid://cq1cdkcci23u1" path="res://prefabs/gui.tscn" id="2_xcudg"]
+[ext_resource type="Environment" uid="uid://cip1f8nmbvyyi" path="res://worlds/exteriorEnvironment.tres" id="3_60hef"]
+[ext_resource type="PackedScene" uid="uid://i7xt6iapytn7" path="res://prefabs/Player3d.tscn" id="6_iw727"]
+[ext_resource type="PackedScene" uid="uid://byw52a8bkl8fm" path="res://worlds/levels/outsideGallery_level.tscn" id="15_aw8e5"]
+[ext_resource type="PackedScene" uid="uid://d1fe1j1lbl3of" path="res://worlds/levels/insideGalleryHall1_level.tscn" id="16_hoy1o"]
+
+[node name="world" type="Node3D" unique_id=272553901]
+script = ExtResource("1_5kkvh")
+
+[node name="Level Manager" type="Node3D" parent="." unique_id=264799091]
+script = ExtResource("2_5rksg")
+
+[node name="GUI" parent="." unique_id=246385426 instance=ExtResource("2_xcudg")]
+
+[node name="globalEnvironment" type="WorldEnvironment" parent="." unique_id=1390533822]
+environment = ExtResource("3_60hef")
+script = ExtResource("1_m138w")
+max_sun_energy = 1.0
+
+[node name="MoonPivot" type="Node3D" parent="." unique_id=1331678404]
+
+[node name="Player" parent="." unique_id=1875447352 instance=ExtResource("6_iw727")]
+transform = Transform3D(1.7895628, 0, 0.039557435, 0, 1.79, 0, -0.039557435, 0, 1.7895628, 11.480128, 1.308318, 0.60152006)
+
+[node name="insideGalleryHall1_level" parent="." unique_id=257845804 instance=ExtResource("16_hoy1o")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 55.166985, 0, 0)
+
+[node name="outsideGallery_level" parent="." unique_id=1523146672 instance=ExtResource("15_aw8e5")]

@@ -1,0 +1,57 @@
+
+extends Node3D
+
+var levels = {
+	"galleryOutside": {
+		"scene": preload("res://worlds/levels/outsideGallery_level.tscn"),
+		"environment": preload("res://worlds/env/outsideGallery_environment.tres"),
+
+		"audio": {
+			"ambience": "res://audio/cityAmbience.ogg"
+		},
+
+		"entryPoints": {
+			"default": "PlayerSpawn"
+		},
+
+		"sublevels": {}
+	},
+
+	"galleryInsideHall1": {
+		"scene": preload("res://worlds/levels/insideGalleryHall1_level.tscn"),
+		"environment": preload("res://worlds/env/insideGalleryHall1_environment.tres"),
+
+		"audio": {
+			"ambience": "res://audio/industrialAmbience.ogg"
+		},
+
+		"entryPoints": {
+			"default": "PlayerSpawn",
+			"fromOutside": "OutsideEntrance"
+		},
+
+		"sublevels": {}
+	}
+}
+
+var currentLevel: Node3D
+
+
+func changeLevel(levelId: String, entryPoint: String = "default") -> void:
+
+	var levelData = levels[levelId]
+	var newLevel = levelData["scene"].instantiate()
+
+	$LevelContainer.add_child(newLevel)
+
+	var markerName = levelData["entryPoints"][entryPoint]
+	var spawnPoint = newLevel.get_node("EntryPoints/" + markerName)
+
+	$Player.global_transform = spawnPoint.global_transform
+
+	$WorldEnvironment.environment = levelData["environment"]
+
+	if currentLevel:
+		currentLevel.queue_free()
+
+	currentLevel = newLevel
