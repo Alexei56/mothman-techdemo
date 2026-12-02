@@ -348,6 +348,11 @@ shadow_mesh = SubResource("ArrayMesh_8dg30")
 
 [node name="outsideGallery_level" type="Node3D" unique_id=1523146672]
 
+[node name="EntryPoints" type="Node3D" parent="." unique_id=1655697447]
+
+[node name="PlayerSpawn" type="Marker3D" parent="EntryPoints" unique_id=2013545606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.774254, 1.4977143, 0.47403026)
+
 [node name="lighting" type="Node" parent="." unique_id=1920107757]
 script = ExtResource("23_gd5uu")
 
@@ -698,11 +703,6 @@ texture = ExtResource("21_laceq")
 [node name="graffiti_2" type="Sprite3D" parent="model" unique_id=768111737]
 transform = Transform3D(-0.001910969, 0, 0.07126297, 0, -0.05180713, 0, -0.044823427, 0, -0.0030381726, 15.520765, 4.043353, -2.1469207)
 texture = ExtResource("22_urqfc")
-
-[node name="EntryPoints" type="Node3D" parent="." unique_id=1655697447]
-
-[node name="PlayerSpawn" type="Marker3D" parent="EntryPoints" unique_id=2013545606]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.774254, 1.4977143, 0.47403026)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=649226083]
 environment = ExtResource("22_pylkx")

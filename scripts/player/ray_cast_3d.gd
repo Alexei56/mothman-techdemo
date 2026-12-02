@@ -6,7 +6,7 @@ var InteractType_passLevelTarget = "targetLevel"
 var InteractType_passLevelEntryPoint = "entryPoint"
 
 var extDoorCollisor = "doorCollisorBody"
-var isNearExtDoor = false
+var isNearDoor = false
 var isNearObject = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -29,12 +29,13 @@ func colliderGetPassLevelEntryPoint():
 	var target = get_collider()
 	data = target.get_meta(InteractType_passLevelEntryPoint)
 	return data
+	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	isNearExtDoor = false
+	isNearDoor = false
 	if is_colliding():
-		if get_collider().name == extDoorCollisor:
-			isNearExtDoor = true
+		if colliderGetInteractTypeData() == 1:
+			isNearDoor = true
 	

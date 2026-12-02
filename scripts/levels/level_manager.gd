@@ -49,8 +49,14 @@ func changeLevel(levelId: String, entryPoint: String = "default") -> void:
 
 	var levelData = levels[levelId]
 	var newLevel = levelData["scene"].instantiate()
+	
+	if currentLevel:
+		globalLevel.remove_child(currentLevel)
+		currentLevel.queue_free()
 
+	# Adiciona o novo nível
 	globalLevel.add_child(newLevel)
+	currentLevel = newLevel
 
 	var markerName = levelData["entryPoints"][entryPoint]
 	var spawnPoint = newLevel.get_node("EntryPoints/" + markerName)
@@ -58,8 +64,3 @@ func changeLevel(levelId: String, entryPoint: String = "default") -> void:
 	player.global_position = spawnPoint.global_position
 
 	globalEnvironment.environment = levelData["environment"]
-
-	if currentLevel:
-		currentLevel.queue_free()
-
-	currentLevel = newLevel

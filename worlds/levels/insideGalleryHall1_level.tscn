@@ -6,6 +6,8 @@
 [ext_resource type="AudioStream" uid="uid://dm5k5lxe6r6qn" path="res://assets/sounds/env/emptyAirSound.mp3" id="5_mvogd"]
 [ext_resource type="PackedScene" uid="uid://iin461iyoy3t" path="res://worlds/mothmanInsideGallery.glb" id="6_bc6fu"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_3gngh"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(1, 2.8083496, 1)
 
@@ -70,6 +72,19 @@ shadow_transmittance_bias = 3.656
 shadow_blur = 1.141
 omni_range = 14.351
 omni_attenuation = 1.563
+
+[node name="acessPoint" type="Node3D" parent="." unique_id=1792475189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.273195, 0, -7.299127)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="acessPoint" unique_id=657239107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0273491, 0)
+collision_layer = 2
+metadata/interactType = 1
+metadata/targetLevel = "galleryOutside"
+metadata/entryPoint = "default"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="acessPoint/StaticBody3D" unique_id=2016279191]
+shape = SubResource("BoxShape3D_3gngh")
 
 [node name="Collisions" type="Node3D" parent="." unique_id=2097988565]
 

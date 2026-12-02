@@ -145,7 +145,7 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, ACTUAL_SPEED)
 	
 	if  Input.is_action_just_pressed(\"interagir\"):
-		if rayCast.isNearExtDoor:
+		if rayCast.isNearDoor:
 			interact()
 
 	if Input.is_action_pressed(\"move_left\"):
