@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://epok3doicqxd" path="res://scripts/environment/world.gd" id="1_5kkvh"]
 [ext_resource type="Script" uid="uid://cagm1pgge3due" path="res://scripts/environment/world_environment.gd" id="1_m138w"]
 [ext_resource type="Script" uid="uid://g1gok2rxa8oi" path="res://scripts/levels/level_manager.gd" id="2_5rksg"]
+[ext_resource type="Script" uid="uid://buifngjx4q3rd" path="res://scripts/sounds/audio_manager.gd" id="2_iw727"]
 [ext_resource type="PackedScene" uid="uid://cq1cdkcci23u1" path="res://prefabs/gui.tscn" id="2_xcudg"]
 [ext_resource type="Environment" uid="uid://cip1f8nmbvyyi" path="res://worlds/env/outsideGallery_environment.tres" id="3_60hef"]
 [ext_resource type="PackedScene" uid="uid://i7xt6iapytn7" path="res://prefabs/Player3d.tscn" id="6_iw727"]
@@ -13,6 +14,9 @@
 script = ExtResource("1_5kkvh")
 
 [node name="globalLevel" type="Node3D" parent="." unique_id=230155965]
+
+[node name="AudioManager" type="Node3D" parent="." unique_id=1594100167]
+script = ExtResource("2_iw727")
 
 [node name="LevelManager" type="Node3D" parent="." unique_id=264799091]
 script = ExtResource("2_5rksg")

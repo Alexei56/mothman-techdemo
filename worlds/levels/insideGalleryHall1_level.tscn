@@ -84,6 +84,9 @@ shape = SubResource("BoxShape3D_g4v7s")
 [node name="RightLimit" type="StaticBody3D" parent="Collisions" unique_id=636497276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 101.92551, -1.4901161e-07, -7.719984)
 collision_layer = 2
+metadata/interactType = 1
+metadata/targetLevel = "galleryInsideHall1"
+metadata/entryPoint = "fromOutside"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Collisions/RightLimit" unique_id=1430538263]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.567411, 0)

@@ -442,6 +442,9 @@ shape = SubResource("BoxShape3D_yf5fn")
 [node name="doorCollisorBody" type="StaticBody3D" parent="collision" unique_id=769506479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.000813, 0, -0.8433249)
 collision_layer = 2
+metadata/interactType = 1
+metadata/targetLevel = "galleryInsideHall1"
+metadata/entryPoint = "fromOutside"
 
 [node name="doorCollisor" type="CollisionShape3D" parent="collision/doorCollisorBody" unique_id=1881317110]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2729015, 1.661284, 1.9471581)
@@ -532,6 +535,7 @@ mesh = SubResource("ArrayMesh_seujv")
 
 [node name="Hangar12" parent="model" unique_id=37035064 instance=ExtResource("5_qqexx")]
 transform = Transform3D(-0.8089337, 0, -0.0415521, 0, 0.81000024, 0, 0.0415521, 0, -0.8089337, 30.400417, 1.0050101, -28.5083)
+metadata/targetLevel = ""
 
 [node name="brick_wall_gate2" parent="model" unique_id=1082971615 instance=ExtResource("6_r6vib")]
 transform = Transform3D(0.7899596, 0, 0.007995205, 0, 0.78999996, 0, -0.007995205, 0, 0.7899596, 5.0695167, 0.77050924, -7.678056)

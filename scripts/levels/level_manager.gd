@@ -11,7 +11,7 @@ var levels = {
 		"environment": preload("res://worlds/env/outsideGallery_environment.tres"),
 
 		"audio": {
-			"ambience": "res://audio/cityAmbience.ogg"
+			"ambience": "res://audio/cityAmbience.mp3"
 		},
 
 		"entryPoints": {
@@ -38,9 +38,13 @@ var levels = {
 	}
 }
 
+
+
 var currentLevel: Node3D
 
-
+func checkPass(passId: String):
+	return passId
+	
 func changeLevel(levelId: String, entryPoint: String = "default") -> void:
 
 	var levelData = levels[levelId]

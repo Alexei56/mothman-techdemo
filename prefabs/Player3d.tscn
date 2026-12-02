@@ -46,6 +46,8 @@ extends CharacterBody3D
 @export var WALK_INTERVAL : float
 @export var RUN_INTERVAL : float
 
+var interactType_passLevel = 1
+
 var ACTUAL_FOOTSTEP_SOUND 
 var ACTUAL_SPEED = WALK_SPEED
 
@@ -76,6 +78,16 @@ func play_footstep():
 	if isMoving and footstepTimer.is_stopped():
 		footstepSound.play()
 		footstepTimer.start(RUN_INTERVAL if isRunning else WALK_INTERVAL)
+
+func interact():
+	var interactType
+	if rayCast.is_colliding():
+		interactType = rayCast.colliderGetInteractTypeData()
+		if interactType == interactType_passLevel:
+			var targetLevel = rayCast.colliderGetPassLevelTarget()
+			var entryPoint = rayCast.colliderGetPassLevelEntryPoint()
+			globalWorld.transitionLevel(targetLevel, entryPoint)
+			
 
 func _ready():
 	pass
@@ -134,7 +146,7 @@ func _physics_process(delta: float) -> void:
 	
 	if  Input.is_action_just_pressed(\"interagir\"):
 		if rayCast.isNearExtDoor:
-			globalWorld.extSceneToInteriorScene()
+			interact()
 
 	if Input.is_action_pressed(\"move_left\"):
 		if Input.is_action_pressed(\"run\"):

@@ -15,6 +15,13 @@ func swapAudioChannel(channel: String, audio: AudioStreamPlayer) -> void:
 func inicializeLevel():
 	levelManager.changeLevel("galleryOutside", "default")
 	
+	
+func transitionLevel(targetLevel: String, entryPoint):
+	TransitionScreen.transtion()
+	await TransitionScreen.onTransitionFinished
+	
+	levelManager.changeLevel(targetLevel,entryPoint)
+	
 func extSceneToInteriorScene() -> void:
 
 	TransitionScreen.transtion()
