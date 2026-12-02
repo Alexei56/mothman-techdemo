@@ -1,6 +1,10 @@
 
 extends Node3D
 
+@onready var globalLevel = $".."
+@onready var globalEnvironment = $"../globalEnvironment"
+@onready var player = $"../Player"
+
 var levels = {
 	"galleryOutside": {
 		"scene": preload("res://worlds/levels/outsideGallery_level.tscn"),
@@ -42,14 +46,14 @@ func changeLevel(levelId: String, entryPoint: String = "default") -> void:
 	var levelData = levels[levelId]
 	var newLevel = levelData["scene"].instantiate()
 
-	$LevelContainer.add_child(newLevel)
+	globalLevel.add_child(newLevel)
 
 	var markerName = levelData["entryPoints"][entryPoint]
 	var spawnPoint = newLevel.get_node("EntryPoints/" + markerName)
 
-	$Player.global_transform = spawnPoint.global_transform
+	player.global_position = spawnPoint.global_position
 
-	$WorldEnvironment.environment = levelData["environment"]
+	globalEnvironment.environment = levelData["environment"]
 
 	if currentLevel:
 		currentLevel.queue_free()

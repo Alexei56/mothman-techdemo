@@ -12,7 +12,9 @@
 [node name="world" type="Node3D" unique_id=272553901]
 script = ExtResource("1_5kkvh")
 
-[node name="Level Manager" type="Node3D" parent="." unique_id=264799091]
+[node name="globalLevel" type="Node3D" parent="." unique_id=230155965]
+
+[node name="LevelManager" type="Node3D" parent="." unique_id=264799091]
 script = ExtResource("2_5rksg")
 
 [node name="GUI" parent="." unique_id=246385426 instance=ExtResource("2_xcudg")]
@@ -29,6 +31,7 @@ max_sun_energy = 1.0
 transform = Transform3D(1.7895628, 0, 0.039557435, 0, 1.79, 0, -0.039557435, 0, 1.7895628, 11.480128, 1.308318, 0.60152006)
 
 [node name="levels" type="Node3D" parent="." unique_id=945414394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -26.954012)
 
 [node name="insideGalleryHall1_level" parent="levels" unique_id=257845804 instance=ExtResource("16_hoy1o")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 55.166985, 0, 0)

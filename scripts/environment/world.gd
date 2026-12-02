@@ -1,6 +1,8 @@
 
 extends Node3D
 
+@onready var levelManager = $LevelManager
+
 @onready var cityAmbienceSound = $cityAmbience_sfx
 @onready var industrialAmbience = $insideGallery_scene2/industrialAmbience_sfx
 @onready var doorMetalEntrance = $doorEntrance_sfx
@@ -10,7 +12,9 @@ extends Node3D
 func swapAudioChannel(channel: String, audio: AudioStreamPlayer) -> void:
 	audio.bus = channel
 
-
+func inicializeLevel():
+	levelManager.changeLevel("galleryOutside", "default")
+	
 func extSceneToInteriorScene() -> void:
 
 	TransitionScreen.transtion()
@@ -18,7 +22,7 @@ func extSceneToInteriorScene() -> void:
 
 	await TransitionScreen.onTransitionFinished
 
-	$LevelManager.changeLevel("galleryInside", "fromOutside")
+	levelManager.changeLevel("galleryInsideHall1", "fromOutside")
 
 	#cityAmbienceSound.stop()
 
@@ -26,3 +30,6 @@ func extSceneToInteriorScene() -> void:
 	#swapAudioChannel("interiorBus", player.footstepSound)
 
 	#industrialAmbience.play()
+
+func _ready() -> void:
+	inicializeLevel()
