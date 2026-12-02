@@ -1,7 +1,7 @@
 extends Node
 
-@onready var outside_lamp4 = $SpotLight3D2
-@onready var lampTimer = $lampTimer
+@onready var outside_lamp4 = $"../Node3D/SpotLight3D2"
+@onready var lampTimer = $"../Node3D/lampTimer"
 
 var lampBlinkInterval1 = 6.0
 var lampBlinkInterval2 = 0.1

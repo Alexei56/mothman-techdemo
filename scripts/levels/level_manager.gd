@@ -3,7 +3,9 @@ extends Node3D
 
 @onready var globalLevel = $".."
 @onready var globalEnvironment = $"../globalEnvironment"
+
 @onready var player = $"../Player"
+@onready var playerBody = $"../Player/player"
 
 var levels = {
 	"galleryOutside": {
@@ -15,7 +17,8 @@ var levels = {
 		},
 
 		"entryPoints": {
-			"default": "PlayerSpawn"
+			"default": "PlayerSpawn",
+			"test" : "test2"
 		},
 
 		"sublevels": {}
@@ -46,6 +49,7 @@ func checkPass(passId: String):
 	return passId
 	
 func changeLevel(levelId: String, entryPoint: String = "default") -> void:
+	
 
 	var levelData = levels[levelId]
 	var newLevel = levelData["scene"].instantiate()
@@ -61,6 +65,7 @@ func changeLevel(levelId: String, entryPoint: String = "default") -> void:
 	var markerName = levelData["entryPoints"][entryPoint]
 	var spawnPoint = newLevel.get_node("EntryPoints/" + markerName)
 
-	player.global_position = spawnPoint.global_position
+	playerBody.global_position = spawnPoint.global_position
+	playerBody.velocity = Vector3.ZERO
 
 	globalEnvironment.environment = levelData["environment"]

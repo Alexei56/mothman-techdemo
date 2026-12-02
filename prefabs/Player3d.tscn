@@ -112,7 +112,6 @@ func _physics_process(delta: float) -> void:
 	#cameraPlayer.global_position.x = lerp(cameraPlayer.global_position.x, global_position.x, 0.04)
 	
 	
-	
 	set_footstep_sound()
 
 	debug()
@@ -583,9 +582,9 @@ size = Vector3(0.48303223, 0.6992569, 0.09234619)
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_vqug2"]
 dof_blur_far_enabled = true
-dof_blur_far_distance = 12.25
 dof_blur_near_enabled = true
-dof_blur_near_distance = 3.0
+dof_blur_near_distance = 0.02
+dof_blur_amount = 0.0
 
 [node name="Player" type="Node3D" unique_id=1875447352]
 transform = Transform3D(1.7895628, 0, 0.039557435, 0, 1.79, 0, -0.039557435, 0, 1.7895628, 0, 0, 0)
@@ -639,5 +638,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05342996, 0.596364, -0.057
 [node name="Camera3D" type="Camera3D" parent="player/Marker3D" unique_id=1989858215]
 transform = Transform3D(0.558251, 0, -0.021354135, 0, 0.55865926, 0, 0.021354135, 0, 0.558251, -0.05694008, 0, 2.2544441)
 attributes = SubResource("CameraAttributesPractical_vqug2")
-fov = 60.9
+fov = 50.2
 script = ExtResource("10_yfv8k")

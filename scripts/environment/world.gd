@@ -29,7 +29,7 @@ func extSceneToInteriorScene() -> void:
 
 	await TransitionScreen.onTransitionFinished
 
-	levelManager.changeLevel("galleryInsideHall1", "fromOutside")
+	#levelManager.changeLevel("galleryInsideHall1", "fromOutside")
 
 	#cityAmbienceSound.stop()
 

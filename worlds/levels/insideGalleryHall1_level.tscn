@@ -7,15 +7,22 @@
 [ext_resource type="PackedScene" uid="uid://iin461iyoy3t" path="res://worlds/mothmanInsideGallery.glb" id="6_bc6fu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3gngh"]
+size = Vector3(0.23937988, 1.9610596, 2.8910522)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
-size = Vector3(1, 2.8083496, 1)
+size = Vector3(0.21923828, 2.8083496, 2.5661774)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
 size = Vector3(87.66711, 1, 7.8174133)
 
 [node name="insideGalleryHall1_level" type="Node3D" unique_id=257845804]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -14.319496, 0, 5.995674)
+
+[node name="EntryPoints" type="Node" parent="." unique_id=23450561]
+
+[node name="OutsideEntrance" type="Marker3D" parent="EntryPoints" unique_id=1275589474]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0.070415616, 0.34823716, 0.14108801)
+gizmo_extents = 0.38
 
 [node name="mothmanInsideGallery" parent="." unique_id=2122243054 instance=ExtResource("6_bc6fu")]
 transform = Transform3D(0.83, 0, 0, 0, 0.83, 0, 0, 0, 0.83, 76.75863, 0, -18.71999)
@@ -38,7 +45,7 @@ max_distance = 2.35
 [node name="Ilumination" type="Node3D" parent="." unique_id=1218543023]
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Ilumination" unique_id=1390223274]
-transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 31.211603, 5.281424, -7.6438994)
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 31.211603, 5.281424, -5.608672)
 light_color = Color(1, 1, 0.59607846, 1)
 light_energy = 1.305
 shadow_enabled = true
@@ -77,23 +84,24 @@ omni_attenuation = 1.563
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.273195, 0, -7.299127)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="acessPoint" unique_id=657239107]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0273491, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0273491, -0.8637872)
 collision_layer = 2
 metadata/interactType = 1
 metadata/targetLevel = "galleryOutside"
 metadata/entryPoint = "default"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="acessPoint/StaticBody3D" unique_id=2016279191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38031197, 0.4805298, 0.58054924)
 shape = SubResource("BoxShape3D_3gngh")
 
 [node name="Collisions" type="Node3D" parent="." unique_id=2097988565]
 
 [node name="leftLimit" type="StaticBody3D" parent="Collisions" unique_id=1243053594]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.313389, -1.4901161e-07, -7.719984)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.65818, -1.4901161e-07, -7.719984)
 collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Collisions/leftLimit" unique_id=671163169]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.567411, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39038086, 1.567411, -0.08156586)
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="RightLimit" type="StaticBody3D" parent="Collisions" unique_id=636497276]
@@ -113,11 +121,6 @@ collision_layer = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Collisions/floor" unique_id=599964732]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.645016, -0.35822928, -7.310624)
 shape = SubResource("BoxShape3D_yf5fn")
-
-[node name="EntryPoints" type="Node3D" parent="." unique_id=497595490]
-
-[node name="OutsideEntrance" type="Marker3D" parent="EntryPoints" unique_id=1399418897]
-transform = Transform3D(-0.03175618, -0.8389694, 0.5432513, -0.6889305, 0.41215575, 0.5962403, -0.7241314, -0.35532802, -0.5910801, 18.006123, 0.3095175, -7.8007073)
 
 [node name="interiorEnvironment" type="WorldEnvironment" parent="." unique_id=748778661 node_paths=PackedStringArray("sun")]
 environment = ExtResource("4_t6ed0")

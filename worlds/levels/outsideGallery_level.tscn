@@ -26,7 +26,7 @@
 [ext_resource type="AudioStream" uid="uid://bfb6rlxgxxkdr" path="res://assets/sounds/env/openingMetalDoor.mp3" id="24_hbsre"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
-size = Vector3(0.02722168, 1.3759766, 0.5366211)
+size = Vector3(0.02722168, 1.3759766, 1.5402985)
 
 [sub_resource type="Curve" id="Curve_nlthw"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.30049258, 0.7415731), 0.0, 0.0, 0, 0, Vector2(0.44334972, 0.8988764), 0.0, 0.0, 0, 0, Vector2(0.63546795, 0.6966293), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -347,16 +347,21 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_8dg30")
 
 [node name="outsideGallery_level" type="Node3D" unique_id=1523146672]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.749292, 0, 0)
 
-[node name="EntryPoints" type="Node3D" parent="." unique_id=1655697447]
+[node name="EntryPoints" type="Node" parent="." unique_id=1060536427]
+physics_interpolation_mode = 2
 
 [node name="PlayerSpawn" type="Marker3D" parent="EntryPoints" unique_id=2013545606]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.774254, 1.4977143, 0.47403026)
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009075999, 1.2339774, 0.71190846)
 
-[node name="lighting" type="Node" parent="." unique_id=1920107757]
+[node name="Node3D" type="Node3D" parent="." unique_id=1229631122]
 script = ExtResource("23_gd5uu")
 
-[node name="SpotLight3D" type="SpotLight3D" parent="lighting" unique_id=1294047199]
+[node name="lampTimer" type="Timer" parent="Node3D" unique_id=42509636]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Node3D" unique_id=1548873432]
 transform = Transform3D(0.9341237, 0.030373104, -0.35565484, 0.35694942, -0.07948531, 0.9307359, 0, -0.99637324, -0.08509078, 6.1681986, 5.5745087, -2.4858189)
 light_color = Color(0.72782415, 0.55832356, 5.7756904e-07, 1)
 light_energy = 8.887
@@ -367,7 +372,7 @@ light_specular = 9.063
 shadow_enabled = true
 spot_range = 5.621
 
-[node name="SpotLight3D4" type="SpotLight3D" parent="lighting" unique_id=1117533421]
+[node name="SpotLight3D4" type="SpotLight3D" parent="Node3D" unique_id=1557019136]
 transform = Transform3D(0.93412375, 0.030373126, -0.35565484, 0.3373039, 0.2508805, 0.9073506, 0.11678593, -0.9675415, 0.22410846, 8.407508, 5.5745087, 2.0168483)
 light_color = Color(0.72782415, 0.55832356, 5.7756904e-07, 1)
 light_energy = 10.915
@@ -378,7 +383,7 @@ light_specular = 4.331
 shadow_enabled = true
 spot_range = 5.488654
 
-[node name="SpotLight3D5" type="SpotLight3D" parent="lighting" unique_id=38372876]
+[node name="SpotLight3D5" type="SpotLight3D" parent="Node3D" unique_id=47021154]
 transform = Transform3D(0.1151308, -0.96754247, 0.22495894, 0.4632128, 0.25262746, 0.84947824, -0.8787371, 0.00640275, 0.4772632, 14.996744, 5.5745087, 3.4043455)
 light_color = Color(0.72782415, 0.55832356, 5.7756904e-07, 1)
 light_energy = 10.915
@@ -390,7 +395,7 @@ shadow_enabled = true
 spot_range = 6.171
 spot_attenuation = 0.44
 
-[node name="SpotLight3D2" type="SpotLight3D" parent="lighting" unique_id=857932493]
+[node name="SpotLight3D2" type="SpotLight3D" parent="Node3D" unique_id=1431115444]
 transform = Transform3D(0.0031883044, 0.9964711, 0.08387637, 0.35694942, -0.07948531, 0.9307358, 0.9341183, 0.026972154, -0.3559432, 9.421566, 5.5745087, -5.6701765)
 light_color = Color(0.72782415, 0.55832356, 5.7756904e-07, 1)
 light_energy = 8.887
@@ -401,7 +406,7 @@ light_specular = 12.218
 shadow_enabled = true
 spot_range = 5.621
 
-[node name="SpotLight3D3" type="SpotLight3D" parent="lighting" unique_id=2000853276]
+[node name="SpotLight3D3" type="SpotLight3D" parent="Node3D" unique_id=1012092470]
 transform = Transform3D(-0.7904011, 0.40420282, 0.46031106, 0.61097175, 0.4655722, 0.64027816, 0.0444942, 0.7873136, -0.61494523, 17.13434, 5.5745087, -5.6701765)
 light_color = Color(0.72782415, 0.55832356, 5.7756904e-07, 1)
 light_energy = 8.887
@@ -412,7 +417,7 @@ light_specular = 3.655
 shadow_enabled = true
 spot_range = 8.982
 
-[node name="SpotLight3D6" type="SpotLight3D" parent="lighting" unique_id=997695729]
+[node name="SpotLight3D6" type="SpotLight3D" parent="Node3D" unique_id=159427802]
 transform = Transform3D(0.0031882992, 0.9964711, 0.083876364, 0.41256446, -0.07771643, 0.90760714, 0.9109228, 0.031710684, -0.41135633, 5.74981, 7.3601336, -13.083176)
 light_color = Color(0.72782415, 0.55832356, 5.7756904e-07, 1)
 light_energy = 8.887
@@ -422,7 +427,7 @@ light_size = 0.085
 shadow_enabled = true
 spot_range = 18.14
 
-[node name="SpotLight3D7" type="SpotLight3D" parent="lighting" unique_id=980521568]
+[node name="SpotLight3D7" type="SpotLight3D" parent="Node3D" unique_id=374524538]
 transform = Transform3D(0.0031883058, 0.9964711, 0.08387639, 0.13032499, -0.08357551, 0.9879426, 0.9914662, 0.0077813272, -0.13013153, -0.07650423, 7.4573054, -0.7624836)
 light_color = Color(0.72782415, 0.55832356, 5.7756904e-07, 1)
 light_energy = 8.887
@@ -432,31 +437,29 @@ light_size = 0.085
 shadow_enabled = true
 spot_range = 18.14
 
-[node name="lampTimer" type="Timer" parent="lighting" unique_id=42509636]
-
 [node name="collision" type="Node3D" parent="." unique_id=429286147]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="collision" unique_id=1233254147]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7583475, 0, -0.8433249)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7583475, 0, -1.2037773)
 collision_layer = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="collision/StaticBody3D" unique_id=1106954750]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27354622, 1.4732957, 1.9471581)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27354622, 1.4732957, 2.0032723)
 shape = SubResource("BoxShape3D_yf5fn")
 
 [node name="doorCollisorBody" type="StaticBody3D" parent="collision" unique_id=769506479]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.000813, 0, -0.8433249)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.000813, 0, -0.2871921)
 collision_layer = 2
 metadata/interactType = 1
 metadata/targetLevel = "galleryInsideHall1"
 metadata/entryPoint = "fromOutside"
 
 [node name="doorCollisor" type="CollisionShape3D" parent="collision/doorCollisorBody" unique_id=1881317110]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2729015, 1.661284, 1.9471581)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2729015, 1.661284, 1.0990379)
 shape = SubResource("BoxShape3D_yf5fn")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="collision/doorCollisorBody" unique_id=1972916834]
-transform = Transform3D(-0.089226775, -0.99601126, 0, 0.99601126, -0.089226775, 0, 0, 0, 1, -1.9703856, 1.0452963, 1.9471581)
+transform = Transform3D(-0.089226775, -0.99601126, 0, 0.99601126, -0.089226775, 0, 0, 0, 1, -1.9703856, 1.0452963, 1.0990379)
 shape = SubResource("BoxShape3D_yf5fn")
 
 [node name="VFX" type="Node3D" parent="." unique_id=1335670375]
