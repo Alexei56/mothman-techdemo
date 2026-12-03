@@ -601,7 +601,7 @@ RUN_INTERVAL = 0.35
 
 [node name="RayCast3D" type="RayCast3D" parent="player" unique_id=1501814372]
 transform = Transform3D(0.007689726, -0.41983077, -0.009113925, 0.4198308, 0.0074882647, 0.009280163, -0.009113925, -0.009280159, 0.41979876, 0, 0.23326401, 0)
-collision_mask = 2
+collision_mask = 3
 collide_with_areas = true
 script = ExtResource("1_funhh")
 

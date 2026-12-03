@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://b05r3a8yxy3r0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e2iju"]
+size = Vector3(0.23937988, 1.9610596, 2.8910522)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sdq3i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_347fo"]
+size = Vector3(0.22839355, 1, 0.5708008)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m18gw"]
+size = Vector3(5.7963867, 0.4165039, 1.4990234)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_46e3k"]
+data = PackedVector3Array(-2.8982, 0.2083, 0.7495, 2.8982, 0.2083, 0.7495, -2.8982, -0.2083, 0.7495, 2.8982, 0.2083, 0.7495, 2.8982, -0.2083, 0.7495, -2.8982, -0.2083, 0.7495, 2.8982, 0.2083, -0.7495, -2.8982, 0.2083, -0.7495, 2.8982, -0.2083, -0.7495, -2.8982, 0.2083, -0.7495, -2.8982, -0.2083, -0.7495, 2.8982, -0.2083, -0.7495, 2.8982, 0.2083, 0.7495, 2.8982, 0.2083, -0.7495, 2.8982, -0.2083, 0.7495, 2.8982, 0.2083, -0.7495, 2.8982, -0.2083, -0.7495, 2.8982, -0.2083, 0.7495, -2.8982, 0.2083, -0.7495, -2.8982, 0.2083, 0.7495, -2.8982, -0.2083, -0.7495, -2.8982, 0.2083, 0.7495, -2.8982, -0.2083, 0.7495, -2.8982, -0.2083, -0.7495, 2.8982, 0.2083, 0.7495, -2.8982, 0.2083, 0.7495, 2.8982, 0.2083, -0.7495, -2.8982, 0.2083, 0.7495, -2.8982, 0.2083, -0.7495, 2.8982, 0.2083, -0.7495, -2.8982, -0.2083, 0.7495, 2.8982, -0.2083, 0.7495, -2.8982, -0.2083, -0.7495, 2.8982, -0.2083, 0.7495, 2.8982, -0.2083, -0.7495, -2.8982, -0.2083, -0.7495)
+
+[sub_resource type="Environment" id="Environment_o47w4"]
+
+[node name="roomTest2" type="Node3D" unique_id=881281118]
+
+[node name="EntryPoints" type="Node" parent="." unique_id=1804045806]
+
+[node name="roomTestEntrance2" type="Marker3D" parent="EntryPoints" unique_id=867089279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8077495, 0.3462183, 0.23664045)
+
+[node name="Collision" type="Node3D" parent="." unique_id=1764418912]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Collision" unique_id=1589148143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1865947, -0.29930294, -0.8637872)
+collision_layer = 3
+metadata/interactType = 1
+metadata/targetLevel = "galleryInsideHall1"
+metadata/entryPoint = "fromTestRoom2"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision/StaticBody3D" unique_id=1440328454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38031197, 0.4805298, 0.58054924)
+shape = SubResource("BoxShape3D_e2iju")
+
+[node name="passLevel2" type="StaticBody3D" parent="Collision" unique_id=889342895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5751657, 0, 0)
+collision_layer = 3
+physics_material_override = SubResource("PhysicsMaterial_sdq3i")
+metadata/interactType = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision/passLevel2" unique_id=1561653736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7610426, 0, 0.1411578)
+shape = SubResource("BoxShape3D_347fo")
+
+[node name="Illumination" type="Node3D" parent="." unique_id=2080821585]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Illumination" unique_id=1036934156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.064261794, 1.9097698, 1.5078902)
+light_energy = 1.889
+shadow_enabled = true
+
+[node name="Model" type="Node3D" parent="." unique_id=412163558]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Model" unique_id=181747691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03540039, -0.29174805, -0.24951172)
+mesh = SubResource("BoxMesh_m18gw")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Model/MeshInstance3D" unique_id=1183177490]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/MeshInstance3D/StaticBody3D" unique_id=355533430]
+shape = SubResource("ConcavePolygonShape3D_46e3k")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1596544779]
+environment = SubResource("Environment_o47w4")

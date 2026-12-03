@@ -20,8 +20,6 @@ var levels = {
 			"default": "PlayerSpawn",
 			"test" : "test2"
 		},
-
-		"sublevels": {}
 	},
 
 	"galleryInsideHall1": {
@@ -34,10 +32,42 @@ var levels = {
 
 		"entryPoints": {
 			"default": "PlayerSpawn",
-			"fromOutside": "OutsideEntrance"
+			"fromOutside": "OutsideEntrance",
+			"fromTestRoom": "OutsideEntrance_fromRoomTest",
+			"fromTestRoom2": "OutsideEntrance_fromRoomTest2"
+		},
+		
+		
+	},
+	
+	"galleryInsideHall1_testRoom1": {
+		"scene": preload("res://debugs/room_test_1.tscn"),
+		"environment": preload("res://worlds/env/insideGalleryHall1_environment.tres"),
+
+		"audio": {
+			"ambience": "res://audio/industrialAmbience.mp3"
 		},
 
-		"sublevels": {}
+		"entryPoints": {
+			"fromInsideGallery": "roomTestEntrance"
+		},
+		
+		
+	},
+	
+	"galleryInsideHall1_testRoom2": {
+		"scene": preload("res://debugs/room_test_2.tscn"),
+		"environment": preload("res://worlds/env/insideGalleryHall1_environment.tres"),
+
+		"audio": {
+			"ambience": "res://audio/industrialAmbience.mp3"
+		},
+
+		"entryPoints": {
+			"fromInsideGallery": "roomTestEntrance2"
+		},
+		
+		
 	}
 }
 

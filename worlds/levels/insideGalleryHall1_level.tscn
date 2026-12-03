@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://iin461iyoy3t" path="res://worlds/mothmanInsideGallery.glb" id="6_bc6fu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3gngh"]
-size = Vector3(0.23937988, 1.9610596, 2.8910522)
+size = Vector3(1.3651801, 1.9610596, 2.8910522)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(0.21923828, 2.8083496, 2.5661774)
@@ -21,7 +21,15 @@ transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -14.319496, 0, 5.995674
 [node name="EntryPoints" type="Node" parent="." unique_id=23450561]
 
 [node name="OutsideEntrance" type="Marker3D" parent="EntryPoints" unique_id=1275589474]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0.070415616, 0.34823716, 0.14108801)
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0.070415616, 0.23877037, 0.14108801)
+gizmo_extents = 0.38
+
+[node name="OutsideEntrance_fromRoomTest" type="Marker3D" parent="EntryPoints" unique_id=866415985]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 9.907011, 0.1997304, 0.14108801)
+gizmo_extents = 0.38
+
+[node name="OutsideEntrance_fromRoomTest2" type="Marker3D" parent="EntryPoints" unique_id=1625231834]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 37.610203, 0.1997304, 0.14108801)
 gizmo_extents = 0.38
 
 [node name="mothmanInsideGallery" parent="." unique_id=2122243054 instance=ExtResource("6_bc6fu")]
@@ -84,14 +92,23 @@ omni_attenuation = 1.563
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.273195, 0, -7.299127)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="acessPoint" unique_id=657239107]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0273491, -0.8637872)
-collision_layer = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6328163, 1.0273491, -0.8637872)
 metadata/interactType = 1
-metadata/targetLevel = "galleryOutside"
-metadata/entryPoint = "default"
+metadata/targetLevel = "galleryInsideHall1_testRoom1"
+metadata/entryPoint = "fromInsideGallery"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="acessPoint/StaticBody3D" unique_id=2016279191]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38031197, 0.4805298, 0.58054924)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58479214, 0.4805298, 0.58054924)
+shape = SubResource("BoxShape3D_3gngh")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="acessPoint" unique_id=834273469]
+transform = Transform3D(1.5697982, 0, 0, 0, 1, 0, 0, 0, 1, 34.671074, 0.7045043, -0.8637872)
+metadata/interactType = 1
+metadata/targetLevel = "galleryInsideHall1_testRoom2"
+metadata/entryPoint = "fromInsideGallery"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="acessPoint/StaticBody3D2" unique_id=1608650885]
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 1, 0.5944977, 0.48052973, 0.58054924)
 shape = SubResource("BoxShape3D_3gngh")
 
 [node name="Collisions" type="Node3D" parent="." unique_id=2097988565]

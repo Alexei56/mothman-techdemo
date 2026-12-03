@@ -1,3 +1,4 @@
+
 extends RayCast3D
 
 var InteractType_metaVar = "interactType"
@@ -8,10 +9,23 @@ var InteractType_passLevelEntryPoint = "entryPoint"
 var extDoorCollisor = "doorCollisorBody"
 var isNearDoor = false
 var isNearObject = false
+
+@onready var playerController = get_parent()
+var rayDistance = abs(target_position.x)
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-	
+	print("Target Position: ", target_position)
+	print("Ray Distance: ", rayDistance)
+	print("Last Direction: ", playerController.last_dir)
+	# Replace with function body.
+
+func updateDirection():
+	if playerController.last_dir == "right":
+		rotation_degrees.y = 0
+	else:
+		rotation_degrees.y = 180
+
 func colliderGetInteractTypeData():
 	var data
 	var target = get_collider()
@@ -31,11 +45,11 @@ func colliderGetPassLevelEntryPoint():
 	return data
 	
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	updateDirection()
+
 	isNearDoor = false
 	if is_colliding():
 		if colliderGetInteractTypeData() == 1:
 			isNearDoor = true
-	
