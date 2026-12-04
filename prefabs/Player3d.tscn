@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://i7xt6iapytn7"]
 
-[ext_resource type="Script" uid="uid://c1u6doxyo5e7b" path="res://scripts/player/ray_cast_3d.gd" id="1_funhh"]
 [ext_resource type="Texture2D" uid="uid://crfpiedpeh15e" path="res://src/player/assets/walk/Idle.png" id="1_hv0kx"]
 [ext_resource type="Texture2D" uid="uid://bfb5jxr4la27c" path="res://src/player/assets/walk/IdleL.png" id="2_ne4pn"]
 [ext_resource type="Texture2D" uid="uid://bhklivb6ybriq" path="res://src/player/assets/walk/WalkR.png" id="3_233u7"]
@@ -10,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://on0xr8f45tj7" path="res://assets/sounds/footsteps/run/Footsteps_DirtyGround_Run_06.wav" id="7_dndb8"]
 [ext_resource type="Script" uid="uid://x8hew2cktkl0" path="res://scripts/player/footstepManager.gd" id="7_jugcq"]
 [ext_resource type="Script" uid="uid://d162gkn0cyno8" path="res://scripts/environment/camera_3d.gd" id="10_yfv8k"]
+[ext_resource type="Script" uid="uid://b378hn7wyl7ht" path="res://scripts/player/shape_cast_3d.gd" id="11_yfv8k"]
 
 [sub_resource type="GDScript" id="GDScript_g4v7s"]
 script/source = "## Player3dController
@@ -35,7 +35,7 @@ extends CharacterBody3D
 @onready var footstepSound = $footstep_sfx
 @onready var footstepTimer: Timer = $FootstepTimer
 @onready var animations := $AnimatedSprite3D
-@onready var rayCast = $RayCast3D
+@onready var rayCast = $ShapeCast3D
 @onready var globalWorld = $\"../..\"
 
 @export var camera_offset: Vector3 = Vector3(0, 4, 0)
@@ -88,6 +88,8 @@ func interact():
 			var entryPoint = rayCast.colliderGetPassLevelEntryPoint()
 			globalWorld.transitionLevel(targetLevel, entryPoint)
 			
+
+
 
 func _ready():
 	pass
@@ -179,6 +181,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 "
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jugcq"]
 atlas = ExtResource("1_hv0kx")
@@ -587,7 +591,7 @@ dof_blur_near_distance = 0.02
 dof_blur_amount = 0.0
 
 [node name="Player" type="Node3D" unique_id=1875447352]
-transform = Transform3D(1.7895628, 0, 0.039557435, 0, 1.79, 0, -0.039557435, 0, 1.7895628, 0, 0, 0)
+transform = Transform3D(1.7895628, 0, 0.039557435, 0, 1.79, 0, -0.039557435, 0, 1.7895628, 0, 0, -0.62616193)
 
 [node name="player" type="CharacterBody3D" parent="." unique_id=1958892667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007870674, 0, 0.35605782)
@@ -599,11 +603,13 @@ RUN_SPEED = 2.9
 WALK_INTERVAL = 0.7
 RUN_INTERVAL = 0.35
 
-[node name="RayCast3D" type="RayCast3D" parent="player" unique_id=1501814372]
-transform = Transform3D(0.007689726, -0.41983077, -0.009113925, 0.4198308, 0.0074882647, 0.009280163, -0.009113925, -0.009280159, 0.41979876, 0, 0.23326401, 0)
-collision_mask = 3
+[node name="ShapeCast3D" type="ShapeCast3D" parent="player" unique_id=344484162]
+transform = Transform3D(0.4850004, 0, -4.656613e-09, 0, 0.48500022, 0, 4.656613e-09, 0, 0.4850004, 0.14244175, 0.82423306, 0.003148641)
+shape = SubResource("CapsuleShape3D_g4v7s")
+collision_mask = 4
 collide_with_areas = true
-script = ExtResource("1_funhh")
+debug_shape_custom_color = Color(0, 0.8889643, 0.7486883, 1)
+script = ExtResource("11_yfv8k")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="player" unique_id=1185979572]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04288149, 0.60604143, -0.033271074)

@@ -449,7 +449,8 @@ shape = SubResource("BoxShape3D_yf5fn")
 
 [node name="doorCollisorBody" type="StaticBody3D" parent="collision" unique_id=769506479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.000813, 0, -0.2871921)
-collision_layer = 2
+collision_layer = 6
+collision_mask = 0
 metadata/interactType = 1
 metadata/targetLevel = "galleryInsideHall1"
 metadata/entryPoint = "fromOutside"

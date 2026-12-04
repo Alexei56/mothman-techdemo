@@ -11,13 +11,10 @@ var isNearDoor = false
 var isNearObject = false
 
 @onready var playerController = get_parent()
-var rayDistance = abs(target_position.x)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print("Target Position: ", target_position)
-	print("Ray Distance: ", rayDistance)
-	print("Last Direction: ", playerController.last_dir)
+	pass
 	# Replace with function body.
 
 func updateDirection():
@@ -47,9 +44,5 @@ func colliderGetPassLevelEntryPoint():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	updateDirection()
-
-	isNearDoor = false
-	if is_colliding():
-		if colliderGetInteractTypeData() == 1:
-			isNearDoor = true
+	pass
+	

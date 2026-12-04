@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c664fap7ky6e8"]
+
+[ext_resource type="Script" uid="uid://dgmp63xd3kjwx" path="res://scripts/levels/interactive_area_3d.gd" id="1_5xuwf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[node name="interactiveArea3D" type="Node3D" unique_id=1564369812]
+script = ExtResource("1_5xuwf")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=995907909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.082422495, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=363041516]
+shape = SubResource("BoxShape3D_g4v7s")

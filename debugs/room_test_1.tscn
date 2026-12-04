@@ -1,9 +1,6 @@
 [gd_scene format=3 uid="uid://j3p1y5m2gvek"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_58ogy"]
-size = Vector3(0.23937988, 1.9610596, 2.8910522)
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g4v7s"]
+[ext_resource type="Script" uid="uid://by1ytt2x18l5x" path="res://debugs/pass_level_3.gd" id="1_2e5vq"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(0.22839355, 1, 0.5708008)
@@ -21,30 +18,33 @@ data = PackedVector3Array(-2.8982, 0.2083, 0.7495, 2.8982, 0.2083, 0.7495, -2.89
 [node name="EntryPoints" type="Node" parent="." unique_id=1526213456]
 
 [node name="roomTestEntrance" type="Marker3D" parent="EntryPoints" unique_id=582144074]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8077495, 0.3462183, 0.23664045)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2036161, 0.05249816, 0.23664045)
 
 [node name="Collision" type="Node3D" parent="." unique_id=1423536619]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Collision" unique_id=1628104010]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1865947, -0.29930294, -0.8637872)
-collision_layer = 3
+[node name="passLevel2" type="StaticBody3D" parent="Collision" unique_id=965275889]
+transform = Transform3D(-0.99945074, 0, -0.03314323, 0, 1, 0, 0.03314323, 0, -0.99945074, 0.10618758, 0, 0)
+collision_layer = 6
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision/passLevel2" unique_id=1526078524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7490237, 0, -0.22127865)
+shape = SubResource("BoxShape3D_g4v7s")
+debug_color = Color(0, 0.5950001, 0.7, 0.9137255)
+
+[node name="passLevel3" type="StaticBody3D" parent="Collision" unique_id=906683886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.839628, 0, 0.10712433)
+visibility_parent = NodePath("../../Model/MeshInstance3D")
+collision_layer = 6
+collision_mask = 0
+script = ExtResource("1_2e5vq")
 metadata/interactType = 1
 metadata/targetLevel = "galleryInsideHall1"
 metadata/entryPoint = "fromTestRoom"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision/StaticBody3D" unique_id=1612994424]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38031197, 0.4805298, 0.58054924)
-shape = SubResource("BoxShape3D_58ogy")
-
-[node name="passLevel2" type="StaticBody3D" parent="Collision" unique_id=965275889]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5751657, 0, 0)
-collision_layer = 3
-physics_material_override = SubResource("PhysicsMaterial_g4v7s")
-metadata/interactType = 0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision/passLevel2" unique_id=1526078524]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7610426, 0, 0.1411578)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision/passLevel3" unique_id=961194633]
 shape = SubResource("BoxShape3D_g4v7s")
+debug_color = Color(0, 0.5950001, 0.7, 0.9137255)
 
 [node name="Illumination" type="Node3D" parent="." unique_id=1287849236]
 
